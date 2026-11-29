@@ -360,8 +360,12 @@ export default function VisitorDashboard() {
             onFindBestSlot={handleFindBestSlot}
           />
 
-          {/* Recommendation Card */}
-          {recLoading ? (
+          {/* Recommendation Card
+              Only show the loading placeholder when there is no prior
+              recommendation yet (first load). While background refreshes
+              run we keep the existing card visible — this avoids the
+              sidebar height bouncing up and down on every polling cycle. */}
+          {recLoading && recommendation === null ? (
             <div className="recommendation-card empty-state rec-loading-state">
               <div className="recommendation-header">
                 <div className="loading-spinner-sm" />

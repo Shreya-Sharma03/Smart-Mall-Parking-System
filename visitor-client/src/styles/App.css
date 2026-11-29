@@ -117,9 +117,9 @@
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.95); opacity: 1; }
-  50% { transform: scale(1.3); opacity: 0.6; }
-  100% { transform: scale(0.95); opacity: 1; }
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
 }
 
 .header-updated-pill {
@@ -1652,33 +1652,28 @@
 
 .cad-beacon-pulse {
   animation: svg-pulse 1.8s infinite;
-  transform-origin: center;
 }
 
 @keyframes svg-pulse {
-  0% { transform: scale(0.96); opacity: 0.9; }
-  50% { transform: scale(1.05); opacity: 0.4; }
-  100% { transform: scale(0.96); opacity: 0.9; }
+  0% { opacity: 0.9; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.9; }
 }
 
+/* Route path: static dashed line — no stroke-dashoffset animation to avoid
+   the visual illusion of dashes flowing up/down along vertical path segments */
 .cad-route-animated-path {
-  animation: route-dash 25s linear infinite;
-}
-
-@keyframes route-dash {
-  to {
-    stroke-dashoffset: -1000;
-  }
+  /* intentionally no animation */
 }
 
 .cad-route-dash-pulse {
-  animation: route-pulse-dash 15s linear infinite;
+  animation: route-opacity-pulse 2s ease-in-out infinite;
 }
 
-@keyframes route-pulse-dash {
-  to {
-    stroke-dashoffset: 500;
-  }
+@keyframes route-opacity-pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.35; }
+  100% { opacity: 1; }
 }
 
 .cad-map-footer {

@@ -876,7 +876,7 @@ export default function ParkingFloorMap({
         <div className="cad-footer-right">
           {isRouteActive && (
             <div className="cad-route-summary">
-              <Navigation size={13} className="route-icon-pulse" />
+              <Navigation size={13} />
               <span>
                 Active Route: {activeRoute.distance}m via{' '}
                 {currentFloorPath.map((n) => getNodeLabel(n)).slice(0, 3).join(' → ')}
