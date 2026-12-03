@@ -142,8 +142,10 @@ function App() {
         `${API_URL}/${encodeURIComponent(slotId)}`,
         {
           method: "PATCH",
+          credentials: "include",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken
           },
           body: JSON.stringify({ status: newStatus })
         }
@@ -187,7 +189,11 @@ function App() {
       const response = await fetch(
         `${API_URL}/${encodeURIComponent(slotId)}`,
         {
-          method: "DELETE"
+          method: "DELETE",
+          credentials: "include",
+          headers: {
+            "X-CSRF-Token": csrfToken
+          }
         }
       );
 
@@ -257,8 +263,10 @@ function App() {
         `${API_URL}/${encodeURIComponent(editingSlot.slotId)}`,
         {
           method: "PATCH",
+          credentials: "include",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken
           },
           body: JSON.stringify({
             floor: editingSlot.floor,
@@ -364,8 +372,10 @@ function App() {
 
       const response = await fetch(API_URL, {
         method: "POST",
+        credentials: "include",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "X-CSRF-Token": csrfToken
         },
         body: JSON.stringify(slotData)
       });
@@ -625,7 +635,7 @@ function App() {
             <div className="page-header">
               <div>
                 <h2>Parking Overview</h2>
-                <p>Live status and overall occupancy across the parking facility.</p>
+                <p>Live occupancy and bay status across Basement 1 and Basement 2.</p>
               </div>
             </div>
 
@@ -660,7 +670,7 @@ function App() {
                 className="section-link-btn"
                 onClick={() => setActivePage("Floor Overview")}
               >
-                View Detailed Floor Status ➜
+                View Detailed Floor Status →
               </button>
             </div>
 
@@ -750,7 +760,7 @@ function App() {
                 className="section-link-btn"
                 onClick={() => setActivePage("Parking Slots")}
               >
-                View All Slots ➜
+                View All Slots →
               </button>
             </div>
 

@@ -20,7 +20,7 @@ export default function Welcome({ onAdminLogin }) {
         </div>
         <div className="welcome-nav-tag">
           <span className="live-dot" />
-          Intelligent Parking Experience
+          B1 & B2 • 24 Monitored Bays
         </div>
       </nav>
 
@@ -36,8 +36,8 @@ export default function Welcome({ onAdminLogin }) {
         </h1>
 
         <p className="welcome-description">
-          A smarter way to manage parking, discover available spaces
-          and enjoy a seamless mall visit.
+          Check live bay availability, get shortest-path guidance from your entry
+          gate, or manage mall parking operations.
         </p>
 
         <h3 className="welcome-choice-title">
@@ -77,7 +77,7 @@ export default function Welcome({ onAdminLogin }) {
         </div>
 
         <div className="welcome-footer">
-          <span>SMARTER SPACES. SMOOTHER JOURNEYS.</span>
+          <span>REAL-TIME OCCUPANCY &amp; ROUTE GUIDANCE</span>
           <span>ParkIQ © 2026</span>
         </div>
       </section>

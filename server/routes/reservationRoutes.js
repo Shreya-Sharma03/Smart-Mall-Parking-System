@@ -248,7 +248,7 @@ router.get("/", adminAuth, async (req, res) => {
  * 3. Get reservation details
  * GET /api/reservations/:reservationId
  */
-router.get("/:reservationId", adminAuth, async (req, res) => {
+router.get("/:reservationId", async (req, res) => {
     try {
         await releaseExpiredReservations();
 

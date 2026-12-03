@@ -19,7 +19,7 @@ import {
   getBackendRecommendedSlots,
   calculateEstimatedTime,
 } from '../services/recommendationService.js';
-import { Sparkles, Info } from 'lucide-react';
+import { Compass, Info } from 'lucide-react';
 
 const STORAGE_KEY_ACTIVE_RES = 'smart_mall_active_res_id';
 
@@ -347,10 +347,10 @@ export default function VisitorDashboard() {
       {/* Visitor Welcome Heading */}
       <section className="visitor-hero">
         <div className="visitor-hero-content">
-          <h1>Parking made effortless.</h1>
+          <h1>Find &amp; Reserve Your Parking Spot</h1>
           <p>
-            A smarter way to manage parking, discover available spaces and enjoy
-            a seamless mall visit.
+            Choose your entry gate and vehicle type for live bay availability,
+            shortest-path guidance, and 30-minute reservations.
           </p>
         </div>
       </section>
@@ -409,10 +409,10 @@ export default function VisitorDashboard() {
                 <Info size={18} />
               </div>
               <div>
-                <h4 className="prompt-title">Interactive Slot Inspector</h4>
+                <h4 className="prompt-title">Slot Details</h4>
                 <p className="prompt-desc">
-                  Click any parking bay on the blueprint map to inspect its real-time
-                  status, calculate direct navigation, or reserve it for 30 minutes.
+                  Select any bay on the floor map to view its current status,
+                  get directions from your gate, or reserve it for 30 minutes.
                 </p>
               </div>
             </div>
@@ -421,8 +421,8 @@ export default function VisitorDashboard() {
           {/* Mall Tip Card */}
           <div className="mall-tip-card">
             <div className="tip-header">
-              <Sparkles size={14} />
-              <span>Visitor Guide</span>
+              <Compass size={14} />
+              <span>Navigation Tip</span>
             </div>
             <p className="tip-body">
               {activeFloor === 'B1'
